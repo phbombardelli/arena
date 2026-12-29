@@ -75,6 +75,12 @@ export const TUTORIALS = {
   'tut.c6f': { pt: 'Instalar como app', en: 'Install as an app', es: 'Instalar como app' },
   'tut.c6g': { pt: 'Línguas, atalhos e sugestões', en: 'Languages, shortcuts and feedback', es: 'Idiomas, atajos y sugerencias' },
 
+  // Aviso do regulamento de 2027 (decisão 112).
+  'av27.titulo': { pt: 'Arena atualizado para 2027', en: 'Arena updated for 2027', es: 'Arena actualizado para 2027' },
+  'av27.texto': { pt: 'O Arena já está atualizado com as mudanças do Regulamento de Salto CBH 2027.', en: 'Arena is up to date with the changes in the 2027 CBH (Brazil) Jumping Rules.', es: 'Arena ya está actualizado con los cambios del Reglamento de Salto CBH 2027 (Brasil).' },
+  'av27.otimo': { pt: 'A novidade é o Tempo Ótimo: o tempo concedido menos 4 segundos. Para usar, selecione o quadro técnico e escolha Tempo Ótimo em Cálculo.', en: 'What is new is the optimum time: the time allowed minus 4 seconds. To use it, select the technical box and choose Optimum time under Calculation.', es: 'La novedad es el tiempo óptimo: el tiempo acordado menos 4 segundos. Para usarlo, seleccione el cuadro técnico y elija Tiempo óptimo en Cálculo.' },
+  'av27.ok': { pt: 'Entendi', en: 'Got it', es: 'Entendido' },
+
   'bv.titulo': { pt: 'Bem-vindo ao Arena', en: 'Welcome to Arena', es: 'Bienvenido a Arena' },
   'bv.texto': { pt: 'O Arena desenha croquis de salto: a pista, o percurso e a ginástica, prontos para imprimir.', en: 'Arena draws show jumping course plans: the arena, the course and gridwork, ready to print.', es: 'Arena dibuja planes de recorrido de salto: la pista, el recorrido y la gimnasia, listos para imprimir.' },
   'bv.comece': { pt: 'Primeira vez? Comece pelo vídeo 1: em {n} minutos, você vai do zero à folha impressa.', en: 'First time? Start with video 1: in {n} minutes, you go from scratch to the printed sheet.', es: '¿Primera vez? Empiece por el video 1: en {n} minutos, va de cero a la hoja impresa.' },

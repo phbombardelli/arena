@@ -66,6 +66,8 @@ const CAMPOS: [id: string, key: MessageKey, valor?: string, enabled?: boolean][]
   ['tempo', 'quadro.tempo'],
   // Tempo ideal e faixa só valem nas provas que os usam (B-25).
   ['ideal', 'quadro.ideal', '', false],
+  // Tempo Ótimo da CBH 2027 (decisão 111).
+  ['otimo', 'quadro.otimo', '', false],
   ['faixa', 'quadro.faixa', '', false],
   ['limite', 'quadro.limite'],
   ['obstaculos', 'quadro.obstaculos'],
@@ -75,6 +77,7 @@ const CAMPOS: [id: string, key: MessageKey, valor?: string, enabled?: boolean][]
   ['dspVelocidade', 'quadro.dspVelocidade', '', false],
   ['dspDistancia', 'quadro.dspDistancia', '', false],
   ['dspTempo', 'quadro.dspTempo', '', false],
+  ['dspOtimo', 'quadro.dspOtimo', '', false],
   ['dspLimite', 'quadro.dspLimite', '', false],
   // 2ª fase (B-95): desligada até a prova ser de duas fases. Com ela, a
   // tabela, a velocidade, a distância e os tempos de cima são os da 1ª.
@@ -105,13 +108,16 @@ export function mostraDesempate(box: InfoBox, liga: boolean): void {
     }
     campo.enabled = liga;
   }
+  // O Tempo Ótimo do desempate só é ligado pelo cálculo (aplicaTemposDesempate).
+  const otimo = box.fields.find((f) => f.id === 'dspOtimo');
+  if (otimo && !liga) otimo.enabled = false;
 }
 
 /** Campos da 2ª fase (B-95), na ordem do quadro. */
 export const CAMPOS_FASE2 = ['f2Tabela', 'f2Velocidade', 'f2Distancia', 'f2Tempo', 'f2Limite'] as const;
 
 /** Campos de cima que, numa prova em duas fases, são os da 1ª fase. */
-export const CAMPOS_FASE1 = ['tabela', 'velocidade', 'distancia', 'tempo', 'ideal', 'faixa', 'limite'] as const;
+export const CAMPOS_FASE1 = ['tabela', 'velocidade', 'distancia', 'tempo', 'ideal', 'otimo', 'faixa', 'limite'] as const;
 
 /** Liga ou desliga o bloco da 2ª fase; quadro antigo ganha os campos que faltam. */
 export function mostraFase2(box: InfoBox, liga: boolean): void {
@@ -146,6 +152,9 @@ export const camposPadrao = (): InfoBoxField[] => CAMPOS.map(([id, key, valor, e
  */
 export function fieldLabel(f: InfoBoxField): string {
   const key = CAMPOS.find(([id]) => id === f.id)?.[1];
+  // Até a 1.9.0 o tempo ideal saía "Optimum time" em inglês, que hoje é o
+  // Tempo Ótimo: guardado assim, é o título padrão antigo.
+  if (key === 'quadro.ideal' && f.label === 'Optimum time') return t(key);
   return key ? localizeDefault(f.label, key) : f.label;
 }
 

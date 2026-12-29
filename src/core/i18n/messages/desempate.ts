@@ -6,6 +6,7 @@ export const DESEMPATE = {
   'quadro.dspVelocidade': { pt: 'Velocidade', en: 'Speed', es: 'Velocidad' },
   'quadro.dspDistancia': { pt: 'Distância', en: 'Length', es: 'Distancia' },
   'quadro.dspTempo': { pt: 'Tempo concedido', en: 'Time allowed', es: 'Tiempo acordado' },
+  'quadro.dspOtimo': { pt: 'Tempo ótimo', en: 'Optimum time', es: 'Tiempo óptimo' },
   'quadro.dspLimite': { pt: 'Tempo limite', en: 'Time limit', es: 'Tiempo límite' },
 
   'quadro.secaoFase1': { pt: '1ª FASE', en: 'PHASE 1', es: '1ª FASE' },
@@ -27,7 +28,7 @@ export const DESEMPATE = {
   'df.contagem': { pt: '1ª fase: {a} obstáculos · 2ª fase: {b}', en: 'Phase 1: {a} obstacles · Phase 2: {b}', es: '1ª fase: {a} obstáculos · 2ª fase: {b}' },
   'df.linhaNota': { pt: 'A linha tracejada entre as fases é a chegada da 1ª e a partida da 2ª. Fica presa ao último obstáculo da 1ª, como uma chegada; o quadro técnico ganha os blocos 1ª fase e 2ª fase.', en: 'The dashed line between the phases is the phase 1 finish and the phase 2 start. It stays attached to the last phase 1 obstacle, like a finish; the course information box gets Phase 1 and Phase 2 blocks.', es: 'La línea discontinua entre las fases es la llegada de la 1ª y la partida de la 2ª. Queda unida al último obstáculo de la 1ª, como una llegada; el cuadro técnico recibe los bloques 1ª fase y 2ª fase.' },
   'df.semAvisos': { pt: 'Dentro do Art. 222 do regulamento da FEI.', en: 'Within Art. 222 of the FEI rules.', es: 'Dentro del Art. 222 del reglamento FEI.' },
-  'df.avisosNota': { pt: 'Avisos do regulamento da FEI (Art. 222, edição 2026). Valem para a duas fases normal e a especial. Só informam: nada é bloqueado.', en: 'FEI rules notices (Art. 222, 2026 edition), for both normal and special two-phase. For information only: nothing is blocked.', es: 'Avisos del reglamento FEI (Art. 222, edición 2026), para la de dos fases normal y la especial. Solo informan: nada se bloquea.' },
+  'df.avisosNota': { pt: 'Avisos do regulamento da FEI (Art. 222, edição 2027). Valem para a duas fases normal e a especial. Só informam: nada é bloqueado.', en: 'FEI rules notices (Art. 222, 2027 edition), for both normal and special two-phase. For information only: nothing is blocked.', es: 'Avisos del reglamento FEI (Art. 222, edición 2027), para la de dos fases normal y la especial. Solo informan: nada se bloquea.' },
   'df.avisoSegunda': { pt: 'A 2ª fase tem {n} obstáculos; deve ter de 4 a 6.', en: 'Phase 2 has {n} obstacles; it should have 4 to 6.', es: 'La 2ª fase tiene {n} obstáculos; debe tener de 4 a 6.' },
   'df.avisoSegundaEspecial': { pt: 'A 2ª fase tem {n} obstáculos; deve ter de 4 a 6 (na duas fases especial, com {n1} na 1ª, até {max}).', en: 'Phase 2 has {n} obstacles; it should have 4 to 6 (in the special two-phase, with {n1} in phase 1, up to {max}).', es: 'La 2ª fase tiene {n} obstáculos; debe tener de 4 a 6 (en la dos fases especial, con {n1} en la 1ª, hasta {max}).' },
   'df.avisoCombinacoes': { pt: 'A 2ª fase tem {n} combinações; o máximo é 1.', en: 'Phase 2 has {n} combinations; the maximum is 1.', es: 'La 2ª fase tiene {n} combinaciones; el máximo es 1.' },

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { getLang, t } from '@core/i18n/i18n';
 import type { MessageKey } from '@core/i18n/messages';
 import { useEditorStore } from '@store/editorStore';
-import { marcaTutorialVisto, tutoriaisVistos } from '@platform/tutorialPrefs';
+import { boasVindasVistas, marcaBoasVindas, marcaTutorialVisto, tutoriaisVistos } from '@platform/tutorialPrefs';
 
 /**
  * Tutoriais em vídeo (B-25): a lista dos seis vídeos e o player, com
@@ -182,6 +182,13 @@ function Player({ tut, anterior, proximo, onTroca, onVisto }: PlayerProps) {
       </aside>
     </section>
   );
+}
+
+/** Primeira abertura neste aparelho: o convite para o vídeo 1, uma vez só. */
+export function abreBoasVindas(): void {
+  if (!publicados || boasVindasVistas()) return;
+  marcaBoasVindas();
+  useEditorStore.getState().setDialog('boas-vindas');
 }
 
 /** Primeira abertura: convite para o vídeo 1, uma vez só. */

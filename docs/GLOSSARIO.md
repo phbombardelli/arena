@@ -4,11 +4,11 @@ Referência para traduzir o programa sem gafes. Toda tradução da interface, da
 
 ## Como ler
 
-**Fontes** (lidas no texto): **FEI** Jumping Rules 28ª ed. (2026); **FEI-es** Reglas de Salto 28ª ed., tradução da Federación Ecuestre Argentina; **RFHE** Reglamento de Saltos 2022 (Espanha); **CBH** Regulamento de Salto 2026.
+**Fontes** (lidas no texto): **FEI** Jumping Rules 28ª ed. (atualização de 1º/01/2027); **FEI-es** Reglas de Salto 28ª ed., tradução da Federación Ecuestre Argentina; **RFHE** Reglamento de Saltos 2022 (Espanha); **CBH** Regulamento de Salto 2027.
 
 **Confiança:** **R** no regulamento · **U** uso corrente · **P** proposta nossa, precisa de revisão · **D** decisão do Pedro. ⚠ marca risco de gafe.
 
-**Decisões tomadas:** espanhol da América do Sul (FEI-es); a aba Pista em inglês é "Arena"; a folha impressa segue a língua da tela; paraflanco = "wings" / "bateflanco"; vara = "barra" e croqui = "plan de recorrido" em espanhol; exercícios = Cavalettis, Y Shape / Pata de gallina, Star / Reloj, Fan / Abanico; saídas do exercício = "salidas"; "dog-leg" fora; aba Ginástica em inglês = "Gridworks"; cenário em espanhol = "escenario"; só o montante = "Standards only" / "Solo parantes"; a cota sai do glossário.
+**Decisões tomadas:** espanhol da América do Sul (FEI-es); a aba Pista em inglês é "Arena"; a folha impressa segue a língua da tela; paraflanco = "wings" / "bateflanco"; vara = "barra" e croqui = "plan de recorrido" em espanhol; exercícios = Cavalettis, Y Shape / Pata de gallina, Star / Reloj, Fan / Abanico; saídas do exercício = "salidas"; "dog-leg" fora; aba Ginástica em inglês = "Gridworks"; cenário em espanhol = "escenario"; só o montante = "Uprights only" / "Solo parantes"; a cota sai do glossário.
 
 ---
 
@@ -34,6 +34,8 @@ Referência para traduzir o programa sem gafes. Toda tradução da interface, da
 | Extensão corrigida | corrected length | longitud corregida | P | A medida depois de armar e medir no chão. Na folha substitui a do desenho. |
 | ⚠ Tempo concedido | time allowed | tiempo acordado | R | Nunca "allowed time": a FEI escreve "time allowed". RFHE: "tiempo concedido". |
 | Tempo limite | time limit | tiempo límite | R |  |
+| Tempo ideal | ideal time | tiempo ideal | P | CBH 220.3: 95% do concedido. Até a 1.9.0 saía "optimum time" em inglês. |
+| ⚠ Tempo Ótimo | optimum time | tiempo óptimo | P | CBH 2027, 205.8.7: concedido menos 4 s. Não é o tempo ideal. |
 | Obstáculos (contagem) | obstacles | obstáculos | R | "Fences" é coloquial; na folha, "obstacles". |
 | Esforços | efforts | esfuerzos | R | Combinação de 3 elementos = 1 obstáculo, 3 esforços. |
 | Salto(s) | jump(s) | salto(s) | U | "Numerar os saltos" = Number the fences / Numerar los obstáculos. |
@@ -41,7 +43,7 @@ Referência para traduzir o programa sem gafes. Toda tradução da interface, da
 | Só desempate (obstáculo) | jump-off only | solo desempate | U | Etiqueta do obstáculo acrescentado para o desempate (FEI Art. 218.2.7). Visto em croquis americanos como "Jump-off only". |
 | Sentido contrário (desempate) | opposite direction | sentido contrario | U | Obstáculo do percurso saltado ao contrário no desempate; no quadro, "(inv.)" / "(rev.)". |
 | Espelhar | mirror | reflejar | U | Reflete a seleção esquerda ↔ direita ou cima ↕ baixo; o sentido de salto acompanha (B-96). |
-| Duas fases | two-phase competition | dos fases | R | Prova em que a 2ª fase segue a 1ª sem parada; FEI Art. 222 (2026). Ver B-95. |
+| Duas fases | two-phase competition | dos fases | R | Prova em que a 2ª fase segue a 1ª sem parada; FEI Art. 222. Ver B-95. |
 | Impressão (a aba) | Print (tab) | Impresión (pestaña) | U | Aba onde se monta a folha: quadros, tabela, logos, posição e escala da pista. Em Pista e Percurso não há folha (B-105). |
 | Rearrumar a folha | rearrange the sheet | reordenar la hoja | U | Devolve quadro, tabela e logos à arrumação automática (coluna ou faixa), ajusta a escala e centraliza a pista (B-103). |
 | Vista (Percurso / Desempate / Ambos) | view (Course / Jump-off / Both) | vista (Recorrido / Desempate / Ambos) | U | O que aparece na tela quando há desempate. |
@@ -68,7 +70,7 @@ Referência para traduzir o programa sem gafes. Toda tradução da interface, da
 | ⚠ Rio (obstáculo de água) | water jump | salto de agua | R | RFHE: "ría". Não é rio do local (ver Massa d'água). |
 | Vara | pole | barra | D | Decisão sua (a FEI-es diz "palo"). Em inglês, evitar "rail" (americano coloquial). |
 | Paraflanco | wings | bateflanco | D | Decisão sua. É o painel lateral que sustenta as varas. |
-| ⚠ Só o montante (estilo do suporte) | Standards only | Solo parantes | D | FEI 241.5 "standards or uprights"; FEI-es "parantes o montantes". Atenção: em português "montante" é o pilar; em espanhol "montante" também é, mas usamos "parante". |
+| ⚠ Só o montante (estilo do suporte) | Uprights only | Solo parantes | D | A FEI 2027 trocou "standards" por "wings" (241.5, 242.4: "wings or uprights"); FEI-es "parantes o montantes". Atenção: em português "montante" é o pilar; em espanhol "montante" também é, mas usamos "parante". |
 | Vara no chão (estilo do suporte e obstáculo) | ground pole | barra en el piso | D | FEI 242.4.4. Segue a decisão "barra". |
 | Gancho / suporte | cup | cuchara | R |  |
 | Cavalete (peça) | cavaletti | cavaletti | U | Mesmo termo nas três. |

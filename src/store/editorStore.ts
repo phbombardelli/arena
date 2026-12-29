@@ -23,7 +23,7 @@ import { ZOOM_ACTUAL_SIZE } from '@core/scale/viewport';
  */
 
 /** Janelas que se abrem por menu. Só uma de cada vez. */
-export type DialogId = 'atalhos' | 'modelos' | 'folha' | 'sobre' | 'alturas' | 'novo' | 'nova-ginastica' | 'outro-ginastica' | 'outro-percurso' | 'abrir' | 'nuvem' | 'conta' | 'admin' | 'contato' | 'tutoriais' | 'boas-vindas' | 'saida' | 'montagem';
+export type DialogId = 'atalhos' | 'modelos' | 'folha' | 'sobre' | 'alturas' | 'novo' | 'nova-ginastica' | 'outro-ginastica' | 'outro-percurso' | 'abrir' | 'nuvem' | 'conta' | 'admin' | 'contato' | 'tutoriais' | 'boas-vindas' | 'aviso-2027' | 'saida' | 'montagem';
 
 export type Tool =
   | 'select'

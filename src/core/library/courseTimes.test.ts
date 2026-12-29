@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { createInfoBox } from './annotations';
+import { createInfoBox, fieldLabel, mostraDesempate } from './annotations';
 import {
   aplicaTempos,
+  aplicaTemposDesempate,
   calculaTempos,
   lerNumero,
   limiteTabelaC,
@@ -41,6 +42,7 @@ describe('contas de tempo (as do SAPH, regras da CBH)', () => {
       concedido: null,
       limite: 120,
       ideal: null,
+      otimo: null,
       faixa: null,
     });
   });
@@ -108,5 +110,77 @@ describe('aplicaTempos no quadro', () => {
     const ids = b.fields.map((f) => f.id);
     expect(ids.slice(ids.indexOf('tempo'), ids.indexOf('tempo') + 2)).toEqual(['tempo', 'ideal']);
     expect(ids).not.toContain('faixa');
+  });
+});
+
+describe('Tempo Ótimo (CBH 2027)', () => {
+  const comDesempate = (tempos: InfoBox['tempos']): InfoBox => {
+    const b = quadro('412 m', '350 m/min');
+    b.tempos = tempos;
+    mostraDesempate(b, true);
+    valor(b, 'dspDistancia')!.value = '250 m';
+    aplicaTempos(b);
+    aplicaTemposDesempate(b);
+    return b;
+  };
+
+  it('é o concedido menos 4 s, sem ideal nem faixa', () => {
+    const r = calculaTempos(350, 350, { formato: 'otimo' });
+    expect(r).toEqual({ concedido: 60, limite: 120, ideal: null, otimo: 56, faixa: null });
+  });
+
+  it('sai na folha por padrão, no percurso e no desempate', () => {
+    const b = comDesempate({ formato: 'otimo' });
+    expect(valor(b, 'otimo')).toMatchObject({ value: '67 s', enabled: true });
+    expect(valor(b, 'dspOtimo')).toMatchObject({ value: '39 s', enabled: true }); // 43 − 4
+  });
+
+  it('oculto é calculado mas fica fora da folha, mesmo recalculando', () => {
+    const b = comDesempate({ formato: 'otimo', otimoOculto: true });
+    aplicaTempos(b);
+    aplicaTemposDesempate(b);
+    expect(valor(b, 'otimo')).toMatchObject({ value: '67 s', enabled: false });
+    expect(valor(b, 'dspOtimo')).toMatchObject({ value: '39 s', enabled: false });
+  });
+
+  it('ocultar vale também sem distância para calcular', () => {
+    const b = comDesempate({ formato: 'otimo' });
+    valor(b, 'distancia')!.value = '';
+    valor(b, 'dspDistancia')!.value = '';
+    b.tempos!.otimoOculto = true;
+    aplicaTempos(b);
+    aplicaTemposDesempate(b);
+    expect(valor(b, 'otimo')!.enabled).toBe(false);
+    expect(valor(b, 'dspOtimo')!.enabled).toBe(false);
+  });
+
+  it('pode ser só no desempate, com o percurso na Tabela A', () => {
+    const b = comDesempate({ formato: 'A', dspOtimo: true });
+    expect(valor(b, 'otimo')!.enabled).toBe(false);
+    expect(valor(b, 'dspOtimo')).toMatchObject({ value: '39 s', enabled: true });
+  });
+
+  it('desligar o bloco do desempate leva o Tempo Ótimo dele junto', () => {
+    const b = comDesempate({ formato: 'otimo' });
+    mostraDesempate(b, false);
+    aplicaTemposDesempate(b);
+    expect(b.fields.filter((f) => f.id.startsWith('dsp') && f.enabled)).toEqual([]);
+  });
+
+  it('quadro antigo ganha os campos no lugar certo', () => {
+    const b = quadro('412 m', '350 m/min');
+    b.fields = b.fields.filter((f) => f.id !== 'otimo' && f.id !== 'dspOtimo');
+    b.tempos = { formato: 'otimo' };
+    mostraDesempate(b, true);
+    valor(b, 'dspDistancia')!.value = '250 m';
+    aplicaTempos(b);
+    aplicaTemposDesempate(b);
+    const ligados = b.fields.filter((f) => f.enabled).map((f) => f.id);
+    expect(ligados[ligados.indexOf('tempo') + 1]).toBe('otimo');
+    expect(ligados[ligados.indexOf('dspTempo') + 1]).toBe('dspOtimo');
+  });
+
+  it('título antigo em inglês do tempo ideal não se confunde com o ótimo', () => {
+    expect(fieldLabel({ id: 'ideal', label: 'Optimum time', value: '', enabled: true })).toBe('Tempo ideal');
   });
 });

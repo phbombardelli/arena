@@ -2387,3 +2387,18 @@ Para saber quem usa o Arena. Desenhar e abrir são livres; Exportar PDF, Imprimi
 **Contagem de uso** (`registraUso`): `usuarios/{uid}.uso.{pdf|impressao|percurso|arquivo|pista}` soma com `increment`, e `ultimoUso` guarda a data. As regras do Firestore já deixavam o dono escrever o próprio perfil. O painel de admin mostra a contagem.
 
 **Aceite v2** (`arena.nuvem.aceite-v2`): o aviso diz que o e-mail e a contagem são guardados. Quem entrou com o aceite antigo vê o aviso uma vez (`precisaAceite`) e escolhe entre concordar e sair; a contagem só começa depois do aceite.
+
+## 111. Tempo Ótimo e os regulamentos de 2027 (1.10.0)
+
+Revisão contra a CBH Salto 2027 (aprovada em 16/12/2026) e a FEI 2027 (28ª ed., atualização de 1º/01/2027). Os artigos que o programa aplica (218.2, 222, 237, 241.2, 253 e o limite da Tabela C) não mudaram. O que mudou para o croqui é o **Tempo Ótimo**: concedido menos 4 s (CBH 205.8.7, 205.8.8, 205.8.9, 205.8.13 e 220.1.1.1). Não substitui o tempo ideal (95%) nem a faixa, que seguem no 220.3.
+
+- `tempos.formato = 'otimo'` e o campo `otimo` do quadro. O programa não escolhe pela categoria: quem desenha escolhe o cálculo.
+- `tempos.otimoOculto`: calcula e mostra no painel, mas o campo fica desligado, então não sai na folha, no PDF nem na impressão. Vale para o percurso e o desempate. Desligar o campo na lista é o mesmo que ocultar; senão o próximo cálculo o devolveria à folha. O valor continua dentro do arquivo do croqui.
+- `tempos.dspOtimo`: desempate ao Tempo Ótimo. Ausente, segue o percurso; ligado, vale mesmo com o percurso na Tabela A (Cavalos Novos). Na Tabela C não existe.
+- Em inglês, "Optimum time" passou do ideal para o ótimo; `fieldLabel` reconhece o título padrão antigo.
+
+## 112. Aviso do regulamento de 2027 ao abrir (1.10.0)
+
+Janela curta a cada abertura, sem "não mostrar de novo", até 28/02/2027 (`platform/aviso2027.ts`, pelo relógio do aparelho); depois some sem precisar de versão nova. Fecha no botão, no ✕, no Esc ou clicando fora. Na primeira abertura do aparelho, as boas-vindas aparecem depois que o aviso é fechado.
+
+A versão ficou 1.10.0, e não 2.0.0: os croquis antigos abrem iguais.

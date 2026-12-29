@@ -50,7 +50,7 @@ const doDesempate = (id: string) => id.startsWith('dsp');
 /** Campo da 2ª fase (B-95). */
 const daFase2 = (id: string) => id.startsWith('f2');
 /** Campos de cima que viram a 1ª fase quando a 2ª está ligada. */
-const DA_FASE1 = new Set(['tabela', 'velocidade', 'distancia', 'tempo', 'ideal', 'faixa', 'limite']);
+const DA_FASE1 = new Set(['tabela', 'velocidade', 'distancia', 'tempo', 'ideal', 'otimo', 'faixa', 'limite']);
 
 /** Respiro interno do quadro, proporcional à letra. */
 const padding = (sizeMm: number) => sizeMm * 0.8;

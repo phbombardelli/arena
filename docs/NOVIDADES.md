@@ -14,6 +14,16 @@ commit e marcar com a tag `vX.Y.Z` (`git tag v1.2.0 && git push --tags`).
 
 ---
 
+## 1.10.0 — 29/12/2026
+
+Regulamentos 2027 da CBH e da FEI (Salto).
+
+- **Tempo Ótimo da CBH:** novo cálculo no quadro técnico, o tempo concedido menos 4 segundos, para Iniciantes, Aspirantes, Mini-Mirim e Jovem Cavaleiro B. O tempo ideal e a faixa de tempo continuam para as outras provas.
+- **Ocultar na folha:** o Tempo Ótimo pode ficar só no painel, sem sair na folha, no PDF nem na impressão.
+- **Desempate ao Tempo Ótimo**, mesmo com o percurso em outro cálculo.
+- **Em inglês:** o tempo ideal passa a "Ideal time" ("Optimum time" agora é o Tempo Ótimo), e "Standards only" passa a "Uprights only", como a FEI escreve em 2027.
+- **Aviso ao abrir:** até 28/02/2027, uma janela curta avisa que o Arena está atualizado com o regulamento CBH 2027.
+
 ## 1.9.0 — 20/11/2026
 
 - **Tutoriais novos:** seis vídeos curtos (antes eram quatro), com capítulos para pular direto ao assunto: do zero à folha impressa, a pista, obstáculos e percurso, desempate e duas fases, a folha, e ginástica, arquivos e nuvem.

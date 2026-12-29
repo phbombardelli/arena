@@ -9,7 +9,7 @@ import { preencheFases } from '@core/library/duasFases';
 import { empurraAbaixo, heightTableLayout, infoBoxLayout, parteDaFolha } from '@core/model/annotationLayout';
 import { pageSize } from '@core/scale/units';
 import { ordemQuadro } from '@core/library/desempate';
-import { aplicaTempos, aplicaTemposDesempate, aplicaTemposFase2, FORMATOS_TEMPO, type FormatoTempo } from '@core/library/courseTimes';
+import { aplicaTempos, aplicaTemposDesempate, aplicaTemposFase2, desempateAoOtimo, FORMATOS_TEMPO, type FormatoTempo } from '@core/library/courseTimes';
 import type { MessageKey } from '@core/i18n/messages';
 import { t } from '@core/i18n/i18n';
 
@@ -129,7 +129,14 @@ export function InfoBoxPanel({ box }: { box: InfoBox }) {
         title={campo.enabled ? t('quadrop.esconder') : t('quadrop.mostrar')}
         onChange={(e) =>
           edita('Campo do quadro', (b) => {
-            b.fields[i]!.enabled = e.target.checked;
+            const liga = e.target.checked;
+            b.fields[i]!.enabled = liga;
+            // Desligar o Tempo Ótimo aqui é o mesmo que ocultá-lo: senão o
+            // próximo cálculo o poria de volta na folha.
+            const otimoEmUso =
+              (campo.id === 'otimo' && b.tempos?.formato === 'otimo') ||
+              (campo.id === 'dspOtimo' && desempateAoOtimo(b.tempos));
+            if (otimoEmUso) ocultaOtimo(b, !liga);
           })
         }
       />
@@ -393,9 +400,20 @@ function Extensao({
 const ROTULO_FORMATO: Record<FormatoTempo, MessageKey> = {
   A: 'quadrop.fmtA',
   ideal: 'quadrop.fmtIdeal',
+  otimo: 'quadrop.fmtOtimo',
   faixa: 'quadrop.fmtFaixa',
   C: 'quadrop.fmtC',
 };
+
+/** Tira o Tempo Ótimo da folha (ou devolve), no percurso e no desempate. */
+function ocultaOtimo(b: InfoBox, oculto: boolean): void {
+  const cfg = { ...(b.tempos ?? { formato: 'A' as const }) };
+  if (oculto) cfg.otimoOculto = true;
+  else delete cfg.otimoOculto;
+  b.tempos = cfg;
+  aplicaTempos(b);
+  if (temDesempate(b)) aplicaTemposDesempate(b);
+}
 
 /**
  * Tempos do quadro (B-25), pelas regras da CBH, como a calculadora do
@@ -417,16 +435,20 @@ function Tempos({
   const calcula = (f: FormatoTempo) => {
     // Sem distância ou velocidade não há o que gravar: só avisa.
     const teste = structuredClone(box);
-    teste.tempos = { formato: f };
+    teste.tempos = { ...teste.tempos, formato: f };
     const ok = aplicaTempos(teste);
     setFalhou(!ok);
     edita(t('quadrop.calcular'), (b) => {
-      b.tempos = { formato: f };
+      b.tempos = { ...b.tempos, formato: f };
       aplicaTempos(b);
       if (temDesempate(b)) aplicaTemposDesempate(b);
       if (temFase2(b)) aplicaTemposFase2(b);
     });
   };
+
+  const comDesempate = temDesempate(box);
+  const dspOtimo = comDesempate && desempateAoOtimo(box.tempos);
+  const valor = (id: string) => box.fields.find((f) => f.id === id)?.value || '—';
 
   return (
     <>
@@ -445,6 +467,47 @@ function Tempos({
           ))}
         </select>
       </label>
+      {comDesempate && formato !== 'C' && (
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={dspOtimo}
+            disabled={travado}
+            onChange={(e) =>
+              edita(t('quadrop.dspOtimo'), (b) => {
+                b.tempos = { ...(b.tempos ?? { formato: 'A' }), dspOtimo: e.target.checked };
+                aplicaTemposDesempate(b);
+              })
+            }
+          />
+          {t('quadrop.dspOtimo')}
+        </label>
+      )}
+      {(formato === 'otimo' || dspOtimo) && (
+        <>
+          <label className="check" title={t('quadrop.otimoOcultoDica')}>
+            <input
+              type="checkbox"
+              checked={box.tempos?.otimoOculto === true}
+              disabled={travado}
+              onChange={(e) => edita(t('quadrop.otimoOculto'), (b) => ocultaOtimo(b, e.target.checked))}
+            />
+            {t('quadrop.otimoOculto')}
+          </label>
+          {box.tempos?.otimoOculto && formato === 'otimo' && (
+            <p className="field">
+              <span>{t('quadro.otimo')}</span>
+              <strong>{valor('otimo')}</strong>
+            </p>
+          )}
+          {box.tempos?.otimoOculto && dspOtimo && (
+            <p className="field">
+              <span>{t('quadrop.otimoDoDesempate')}</span>
+              <strong>{valor('dspOtimo')}</strong>
+            </p>
+          )}
+        </>
+      )}
       <div className="row-buttons">
         <button disabled={travado} onClick={() => calcula(formato)}>
           {t('quadrop.calcular')}

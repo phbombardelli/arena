@@ -419,11 +419,16 @@ export interface InfoBox extends BaseObject {
 }
 
 /**
- * A: concedido e limite. ideal: com o tempo ideal. faixa: faixa de tempo
+ * A: concedido e limite. ideal: com o tempo ideal. otimo: com o Tempo
+ * Ótimo da CBH 2027 (concedido menos 4 s). faixa: faixa de tempo
  * (Art. 220.3). C: só o limite, que vem da extensão.
  */
 export interface TemposDoQuadro {
-  formato: 'A' | 'ideal' | 'faixa' | 'C';
+  formato: 'A' | 'ideal' | 'otimo' | 'faixa' | 'C';
+  /** O Tempo Ótimo aparece só no painel, nunca na folha. */
+  otimoOculto?: boolean;
+  /** Desempate ao Tempo Ótimo. Ausente: segue o formato do percurso. */
+  dspOtimo?: boolean;
 }
 
 export interface HeightTable extends BaseObject {

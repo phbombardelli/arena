@@ -8,7 +8,7 @@ import { AdminPanelBody, CloudConsentBody } from '@ui/cloud/CloudUI';
 import { t } from '@core/i18n/i18n';
 import { APP_VERSION } from '@core/persistence/serialize';
 import { ContactForm } from '@ui/help/ContactForm';
-import { TutorialsBody, WelcomeBody } from '@ui/help/Tutorials';
+import { abreBoasVindas, TutorialsBody, WelcomeBody } from '@ui/help/Tutorials';
 import { SaidaDialogBody } from '@ui/files/SaidaDialog';
 import { MontagemEditor, tituloMontagem } from '@ui/inspector/MontagemEditor';
 import { useDocumentStore } from '@store/documentStore';
@@ -167,6 +167,18 @@ export function Dialogs() {
     return (
       <Dialog title={t('tut.titulo')} onClose={fecha} larga>
         <TutorialsBody />
+      </Dialog>
+    );
+  }
+  if (dialog === 'aviso-2027') {
+    const segue = () => { fecha(); abreBoasVindas(); };
+    return (
+      <Dialog title={t('av27.titulo')} onClose={segue}>
+        <p>{t('av27.texto')}</p>
+        <p>{t('av27.otimo')}</p>
+        <div className="row-buttons">
+          <button className="primary" autoFocus onClick={segue}>{t('av27.ok')}</button>
+        </div>
       </Dialog>
     );
   }
